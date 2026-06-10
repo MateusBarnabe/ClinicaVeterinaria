@@ -1,6 +1,6 @@
 package dominio.excecao;
 
-public class VeterinarioIndisponivelException extends Exception {
+public class VeterinarioIndisponivelException extends RuntimeException {
     public VeterinarioIndisponivelException() {
         super("Veterinário indisponível para a data e horário selecionados.");
     }
