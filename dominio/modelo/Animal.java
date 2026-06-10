@@ -34,6 +34,15 @@ public class Animal {
     }
 
     public Animal(Long id, String nome, String especie, String raca, LocalDate dataNascimento, String tutor) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome não pode ser nulo ou vazio.");
+        }
+        if (especie == null || especie.trim().isEmpty()) {
+            throw new IllegalArgumentException("A espécie não pode ser nula ou vazia.");
+        }
+        if (tutor == null || tutor.trim().isEmpty()) {
+            throw new IllegalArgumentException("O tutor não pode ser nulo ou vazio.");
+        }
         this.id = id;
         this.nome = nome;
         this.especie = especie;
@@ -82,8 +91,10 @@ public class Animal {
     //Metodos adicionais 
 
     public int calcularIdadeEmAnos(){
-        LocalDate hoje = LocalDate.now();
-        return hoje.getYear() - dataNascimento.getYear();
+        if (this.dataNascimento == null) {
+            return 0;
+        }
+        return java.time.Period.between(this.dataNascimento, LocalDate.now()).getYears();
     }
 
 
