@@ -97,4 +97,23 @@ public class Consulta {
 
     //Metodos adicionais
 
+    public void realizar(String observacoes) {
+        if (this.situacaoConsulta != SituacaoConsulta.AGENDADA) {
+            throw new IllegalStateException(
+                "Apenas consultas AGENDADAS podem ser realizadas. " +
+                "Situação atual: " + this.situacaoConsulta);
+        }
+        this.situacaoConsulta = SituacaoConsulta.REALIZADA;
+        this.observacoes = observacoes;
+    }
+
+    public void cancelar() {
+        if (this.situacaoConsulta != SituacaoConsulta.AGENDADA && this.situacaoConsulta != SituacaoConsulta.REALIZADA) {
+            throw new IllegalStateException(
+                "Apenas consultas AGENDADAS ou REALIZADAS podem ser canceladas. " +
+                "Situação atual: " + this.situacaoConsulta);
+        }
+        this.situacaoConsulta = SituacaoConsulta.CANCELADA;
+    }
+
 }

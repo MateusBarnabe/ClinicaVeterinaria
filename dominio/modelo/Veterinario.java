@@ -66,7 +66,7 @@ public class Veterinario {
         return this.situacao == Situacao.DISPONIVEL;
     }
 
-    public void ocupar(){
+    public void ocupar() {
         if (!estaDisponivel()) {
             throw new VeterinarioIndisponivelException("Veterinário " + nome + " está indisponível.");
         }else{
